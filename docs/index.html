@@ -85,7 +85,7 @@
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
   th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
-  th { color: var(--text-secondary); font-weight: 600; cursor: pointer; user-select: none; }
+  th { color: var(--text-secondary); font-weight: 600; cursor: pointer; user-select: none; white-space: normal; vertical-align: bottom; }
   th[aria-sort="ascending"]::after { content: " ▲"; font-size: 0.7em; }
   th[aria-sort="descending"]::after { content: " ▼"; font-size: 0.7em; }
   tbody tr:hover { background: var(--hover); }
@@ -93,12 +93,44 @@
   .table-wrap { overflow-x: auto; }
   footer { color: var(--text-secondary); font-size: 0.85rem; }
   a { color: var(--s2023); }
+  .picker-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .picker-head .status { color: var(--text-secondary); font-size: 0.9rem; }
+  .picker-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: inherit; font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--page); color: var(--text-primary);
+  }
+  .chip:hover { background: var(--hover); }
+  .chip[aria-pressed="true"] { background: var(--s2023); border-color: var(--s2023); color: #fff; }
+  .chip[aria-pressed="true"]::before { content: "✓ "; }
+  .chip[hidden] { display: none; }
+  .btn {
+    font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: none; color: var(--text-primary);
+  }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  tfoot tr.ref td { font-weight: 400; color: var(--text-secondary); border-top: 1px solid var(--grid); }
 </style>
 </head>
 <body>
 <main>
   <h1>Valgdeltakelse i Innlandet</h1>
   <p class="sub">Kommunestyrevalget 2023 sammenlignet med 2019, for fylket samlet og for hver av de <span id="antall">46</span> kommunene.</p>
+
+  <section class="card" aria-label="Velg kommuner">
+    <div class="picker-head">
+      <div>
+        <h2>Velg kommuner</h2>
+        <div class="status" id="valgStatus">Ingen valgt – viser alle kommunene.</div>
+      </div>
+      <div class="picker-actions">
+        <input type="search" id="kommuneFilter" placeholder="Finn kommune" aria-label="Finn kommune i listen">
+        <button class="btn" id="fjernValg" disabled>Fjern valg</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
 
   <section class="tiles" id="tiles" aria-label="Nøkkeltall"></section>
 
@@ -173,31 +205,113 @@ fetch("data.json").then(r => r.json()).then(data => {
   const fEndring = Math.round((f["2023"].frammoteProsent - f["2019"].frammoteProsent) * 10) / 10;
 
   document.getElementById("antall").textContent = rows.length;
-  renderTiles(f, fEndring, rows);
-  setupChart(rows, f);
-  setupTable(rows, f, fEndring);
+
+  // Utvalg av kommuner, lagret i URL-en (#kommuner=3401,3403) så lenken kan deles
+  const valgt = new Set((new URLSearchParams(location.hash.slice(1)).get("kommuner") || "")
+    .split(",").filter(nr => rows.some(r => r.nr === nr)));
+  const synlige = () => valgt.size ? rows.filter(r => valgt.has(r.nr)) : rows;
+
+  const drawChart = setupChart(rows, f, synlige);
+  const renderTable = setupTable(f, fEndring, synlige, valgt);
+  const chips = document.getElementById("chips");
+  const fjern = document.getElementById("fjernValg");
+  const status = document.getElementById("valgStatus");
+
+  [...rows].sort((a, b) => a.navn.localeCompare(b.navn, "nb")).forEach(r => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = r.navn;
+    b.dataset.nr = r.nr;
+    b.addEventListener("click", () => {
+      valgt.has(r.nr) ? valgt.delete(r.nr) : valgt.add(r.nr);
+      update();
+    });
+    chips.appendChild(b);
+  });
+  document.getElementById("kommuneFilter").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    chips.querySelectorAll(".chip").forEach(c => { c.hidden = !c.textContent.toLowerCase().includes(q); });
+  });
+  fjern.addEventListener("click", () => { valgt.clear(); update(); });
+  window.addEventListener("hashchange", () => {
+    const fra = (new URLSearchParams(location.hash.slice(1)).get("kommuner") || "").split(",");
+    valgt.clear();
+    fra.filter(nr => rows.some(r => r.nr === nr)).forEach(nr => valgt.add(nr));
+    update(false);
+  });
+
+  function update(skrivUrl = true) {
+    chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", valgt.has(c.dataset.nr)));
+    fjern.disabled = valgt.size === 0;
+    const navn = rows.filter(r => valgt.has(r.nr)).map(r => r.navn);
+    status.textContent = valgt.size
+      ? `${valgt.size} valgt: ${navn.join(", ")}`
+      : "Ingen valgt – viser alle kommunene.";
+    if (skrivUrl) {
+      const hash = valgt.size ? "#kommuner=" + [...valgt].sort().join(",") : "";
+      history.replaceState(null, "", location.pathname + location.search + hash);
+    }
+    renderTiles(f, fEndring, rows, synlige(), valgt.size > 0);
+    drawChart();
+    renderTable();
+  }
+  update(false);
 });
 
-function renderTiles(f, fEndring, rows) {
+const sum = (list, key) => list.reduce((s, r) => s + r[key], 0);
+const pct = (a, b) => Math.round(a / b * 1000) / 10;
+
+function renderTiles(f, fEndring, alle, rows, harUtvalg) {
+  let navn, s19, s23, sb19, sb23, d19, d23;
+  if (harUtvalg) {
+    navn = rows.length === 1 ? rows[0].navn : `Valgte kommuner (${rows.length})`;
+    s19 = sum(rows, "g2019"); s23 = sum(rows, "g2023");
+    sb19 = sum(rows, "sb2019"); sb23 = sum(rows, "sb2023");
+    d19 = rows.length === 1 ? rows[0].d2019 : pct(s19, sb19);
+    d23 = rows.length === 1 ? rows[0].d2023 : pct(s23, sb23);
+  } else {
+    navn = "Innlandet";
+    s19 = f["2019"].stemmer; s23 = f["2023"].stemmer;
+    sb19 = f["2019"].stemmeberettigede; sb23 = f["2023"].stemmeberettigede;
+    d19 = f["2019"].frammoteProsent; d23 = f["2023"].frammoteProsent;
+  }
+  const endring = Math.round((d23 - d19) * 10) / 10;
+  const fylke23 = f["2023"].frammoteProsent;
   const ned = rows.filter(r => r.endring < 0).length;
-  const best = rows.reduce((a, b) => (b.d2023 > a.d2023 ? b : a));
-  const worst = rows.reduce((a, b) => (b.d2023 < a.d2023 ? b : a));
-  document.getElementById("tiles").innerHTML = `
-    <div class="tile"><div class="label"><i class="swatch" style="background:var(--s2023)"></i>Innlandet 2023</div>
-      <div class="value">${fmtPct(f["2023"].frammoteProsent)}</div>
-      <div class="note">${fmtInt(f["2023"].stemmer)} av ${fmtInt(f["2023"].stemmeberettigede)}</div></div>
-    <div class="tile"><div class="label"><i class="swatch" style="background:var(--s2019)"></i>Innlandet 2019</div>
-      <div class="value">${fmtPct(f["2019"].frammoteProsent)}</div>
-      <div class="note">${fmtInt(f["2019"].stemmer)} av ${fmtInt(f["2019"].stemmeberettigede)}</div></div>
-    <div class="tile"><div class="label">Endring</div>
-      <div class="value ${cls(fEndring)}">${fmtPp(fEndring)} pp</div>
-      <div class="note">${ned} av ${rows.length} kommuner fikk lavere deltakelse</div></div>
-    <div class="tile"><div class="label">Spredning 2023</div>
+
+  let fjerde;
+  if (rows.length > 1) {
+    const best = rows.reduce((a, b) => (b.d2023 > a.d2023 ? b : a));
+    const worst = rows.reduce((a, b) => (b.d2023 < a.d2023 ? b : a));
+    fjerde = `<div class="tile"><div class="label">Spredning 2023</div>
       <div class="value" style="font-size:1.25rem;margin-top:8px">${best.navn} ${fmtPct(best.d2023)}</div>
       <div class="note">høyest · lavest: ${worst.navn} ${fmtPct(worst.d2023)}</div></div>`;
+  } else {
+    const diff = Math.round((d23 - fylke23) * 10) / 10;
+    const rang = [...alle].sort((a, b) => b.d2023 - a.d2023).findIndex(r => r.nr === rows[0].nr) + 1;
+    fjerde = `<div class="tile"><div class="label">Mot Innlandet 2023</div>
+      <div class="value ${cls(diff)}">${fmtPp(diff)} pp</div>
+      <div class="note">Innlandet: ${fmtPct(fylke23)} · nr. ${rang} av ${alle.length} kommuner</div></div>`;
+  }
+  const endringNote = rows.length > 1
+    ? `${ned} av ${rows.length} kommuner fikk lavere deltakelse`
+    : `Innlandet: ${fmtPp(fEndring)} pp`;
+  const fylkeNote = harUtvalg ? ` · Innlandet ${fmtPct(fylke23)}` : "";
+
+  document.getElementById("tiles").innerHTML = `
+    <div class="tile"><div class="label"><i class="swatch" style="background:var(--s2023)"></i>${navn} 2023</div>
+      <div class="value">${fmtPct(d23)}</div>
+      <div class="note">${fmtInt(s23)} av ${fmtInt(sb23)}${fylkeNote}</div></div>
+    <div class="tile"><div class="label"><i class="swatch" style="background:var(--s2019)"></i>${navn} 2019</div>
+      <div class="value">${fmtPct(d19)}</div>
+      <div class="note">${fmtInt(s19)} av ${fmtInt(sb19)}${harUtvalg ? ` · Innlandet ${fmtPct(f["2019"].frammoteProsent)}` : ""}</div></div>
+    <div class="tile"><div class="label">Endring</div>
+      <div class="value ${cls(endring)}">${fmtPp(endring)} pp</div>
+      <div class="note">${endringNote}</div></div>
+    ${fjerde}`;
 }
 
-function setupChart(rows, f) {
+function setupChart(rows, f, synlige) {
   let sortKey = "d2023";
   const buttons = document.querySelectorAll(".seg button");
   buttons.forEach(b => b.addEventListener("click", () => {
@@ -209,12 +323,13 @@ function setupChart(rows, f) {
   new ResizeObserver(() => draw()).observe(container);
 
   function draw() {
-    const sorted = [...rows].sort((a, b) =>
+    const sorted = [...synlige()].sort((a, b) =>
       sortKey === "navn" ? a.navn.localeCompare(b.navn, "nb") :
       sortKey === "endring" ? a.endring - b.endring : b.d2023 - a.d2023);
     const W = container.clientWidth || 800;
     const labelW = Math.min(150, W * 0.32), valueW = 64, rowH = 24, top = 28, bottom = 8;
-    const H = top + rows.length * rowH + bottom;
+    const H = top + sorted.length * rowH + bottom;
+    // Skalaen bygger på alle kommunene, så den står stille når utvalget endres
     const all = rows.flatMap(r => [r.d2019, r.d2023]);
     const lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
     const x0 = labelW, x1 = W - valueW;
@@ -272,13 +387,15 @@ function setupChart(rows, f) {
     note.textContent = `Stiplet linje: Innlandet samlet i 2023 (${fmtPct(f["2023"].frammoteProsent)}). Tallet til høyre er endring i prosentpoeng.`;
     container.appendChild(note);
   }
+  return draw;
 }
 
-function setupTable(rows, f, fEndring) {
+function setupTable(f, fEndring, synlige, valgt) {
   const tbody = document.querySelector("#tabell tbody");
+  const tfoot = document.querySelector("#tabell tfoot");
   const ths = document.querySelectorAll("#tabell th");
   let key = "d2023", dir = -1, q = "";
-  document.querySelector("#tabell tfoot").innerHTML = `<tr><td>Innlandet</td>
+  const fylkeRad = (klasse = "") => `<tr class="${klasse}"><td>Innlandet</td>
     <td>${fmtInt(f["2019"].stemmeberettigede)}</td><td>${fmtPct(f["2019"].frammoteProsent)}</td>
     <td>${fmtInt(f["2023"].stemmeberettigede)}</td><td>${fmtPct(f["2023"].frammoteProsent)}</td>
     <td class="${cls(fEndring)}">${fmtPp(fEndring)}</td></tr>`;
@@ -292,14 +409,25 @@ function setupTable(rows, f, fEndring) {
   }));
   document.getElementById("sok").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
   function render() {
-    const list = rows.filter(r => r.navn.toLowerCase().includes(q))
+    const utvalg = synlige();
+    const list = utvalg.filter(r => r.navn.toLowerCase().includes(q))
       .sort((a, b) => dir * (key === "navn" ? a.navn.localeCompare(b.navn, "nb") : a[key] - b[key]));
     tbody.innerHTML = list.map(r => `<tr><td>${r.navn}</td>
       <td>${fmtInt(r.sb2019)}</td><td>${fmtPct(r.d2019)}</td>
       <td>${fmtInt(r.sb2023)}</td><td>${fmtPct(r.d2023)}</td>
       <td class="${cls(r.endring)}">${fmtPp(r.endring)}</td></tr>`).join("");
+    if (valgt.size > 1) {
+      const sb19 = sum(utvalg, "sb2019"), sb23 = sum(utvalg, "sb2023");
+      const d19 = pct(sum(utvalg, "g2019"), sb19), d23 = pct(sum(utvalg, "g2023"), sb23);
+      const e = Math.round((d23 - d19) * 10) / 10;
+      tfoot.innerHTML = `<tr><td>Valgte kommuner samlet</td>
+        <td>${fmtInt(sb19)}</td><td>${fmtPct(d19)}</td><td>${fmtInt(sb23)}</td><td>${fmtPct(d23)}</td>
+        <td class="${cls(e)}">${fmtPp(e)}</td></tr>` + fylkeRad("ref");
+    } else {
+      tfoot.innerHTML = fylkeRad(valgt.size ? "ref" : "");
+    }
   }
-  render();
+  return render;
 }
 </script>
 </body>
