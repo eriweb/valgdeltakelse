@@ -1,662 +1,1706 @@
 {
-  "kilde": "https://valgresultat.no/valg/2023/ko/innlandet",
-  "fylke": {
-    "navn": "Innlandet",
-    "2023": {
-      "stemmeberettigede": 303314,
-      "stemmer": 179582,
-      "frammoteProsent": 59.2
+  "valg": {
+    "ko": {
+      "navn": "Kommunestyrevalget",
+      "kilde": "https://valgresultat.no/valg/2023/ko/innlandet",
+      "fylke": {
+        "navn": "Innlandet",
+        "2023": {
+          "stemmeberettigede": 303314,
+          "stemmer": 179582,
+          "stemmegivninger": 180580,
+          "frammoteProsent": 59.2,
+          "frammoteStemmegivingProsent": 59.5
+        },
+        "2019": {
+          "stemmeberettigede": 300592,
+          "stemmer": 189190,
+          "stemmegivninger": 190222,
+          "frammoteProsent": 62.9,
+          "frammoteStemmegivingProsent": 63.3
+        }
+      },
+      "kommuner": [
+        {
+          "nr": "3401",
+          "navn": "Kongsvinger",
+          "2023": {
+            "stemmeberettigede": 14846,
+            "stemmer": 8064,
+            "stemmegivninger": 8105,
+            "frammoteProsent": 54.3,
+            "frammoteStemmegivingProsent": 54.6
+          },
+          "2019": {
+            "stemmeberettigede": 14655,
+            "stemmer": 8811,
+            "stemmegivninger": 8783,
+            "frammoteProsent": 60.1,
+            "frammoteStemmegivingProsent": 59.9
+          }
+        },
+        {
+          "nr": "3403",
+          "navn": "Hamar",
+          "2023": {
+            "stemmeberettigede": 26304,
+            "stemmer": 16261,
+            "stemmegivninger": 16325,
+            "frammoteProsent": 61.8,
+            "frammoteStemmegivingProsent": 62.1
+          },
+          "2019": {
+            "stemmeberettigede": 25180,
+            "stemmer": 16169,
+            "stemmegivninger": 16219,
+            "frammoteProsent": 64.2,
+            "frammoteStemmegivingProsent": 64.4
+          }
+        },
+        {
+          "nr": "3405",
+          "navn": "Lillehammer",
+          "2023": {
+            "stemmeberettigede": 23063,
+            "stemmer": 14073,
+            "stemmegivninger": 14117,
+            "frammoteProsent": 61.0,
+            "frammoteStemmegivingProsent": 61.2
+          },
+          "2019": {
+            "stemmeberettigede": 22652,
+            "stemmer": 14509,
+            "stemmegivninger": 14555,
+            "frammoteProsent": 64.1,
+            "frammoteStemmegivingProsent": 64.3
+          }
+        },
+        {
+          "nr": "3407",
+          "navn": "Gjøvik",
+          "2023": {
+            "stemmeberettigede": 24654,
+            "stemmer": 13772,
+            "stemmegivninger": 13811,
+            "frammoteProsent": 55.9,
+            "frammoteStemmegivingProsent": 56.0
+          },
+          "2019": {
+            "stemmeberettigede": 24504,
+            "stemmer": 14397,
+            "stemmegivninger": 14436,
+            "frammoteProsent": 58.8,
+            "frammoteStemmegivingProsent": 58.9
+          }
+        },
+        {
+          "nr": "3411",
+          "navn": "Ringsaker",
+          "2023": {
+            "stemmeberettigede": 28426,
+            "stemmer": 15806,
+            "stemmegivninger": 15860,
+            "frammoteProsent": 55.6,
+            "frammoteStemmegivingProsent": 55.8
+          },
+          "2019": {
+            "stemmeberettigede": 27660,
+            "stemmer": 16289,
+            "stemmegivninger": 16371,
+            "frammoteProsent": 58.9,
+            "frammoteStemmegivingProsent": 59.2
+          }
+        },
+        {
+          "nr": "3412",
+          "navn": "Løten",
+          "2023": {
+            "stemmeberettigede": 6278,
+            "stemmer": 3736,
+            "stemmegivninger": 3774,
+            "frammoteProsent": 59.5,
+            "frammoteStemmegivingProsent": 60.1
+          },
+          "2019": {
+            "stemmeberettigede": 6164,
+            "stemmer": 3927,
+            "stemmegivninger": 3983,
+            "frammoteProsent": 63.7,
+            "frammoteStemmegivingProsent": 64.6
+          }
+        },
+        {
+          "nr": "3413",
+          "navn": "Stange",
+          "2023": {
+            "stemmeberettigede": 16943,
+            "stemmer": 10472,
+            "stemmegivninger": 10515,
+            "frammoteProsent": 61.8,
+            "frammoteStemmegivingProsent": 62.1
+          },
+          "2019": {
+            "stemmeberettigede": 16710,
+            "stemmer": 11324,
+            "stemmegivninger": 11411,
+            "frammoteProsent": 67.8,
+            "frammoteStemmegivingProsent": 68.3
+          }
+        },
+        {
+          "nr": "3414",
+          "navn": "Nord-Odal",
+          "2023": {
+            "stemmeberettigede": 4244,
+            "stemmer": 2502,
+            "stemmegivninger": 2520,
+            "frammoteProsent": 59.0,
+            "frammoteStemmegivingProsent": 59.4
+          },
+          "2019": {
+            "stemmeberettigede": 4222,
+            "stemmer": 2629,
+            "stemmegivninger": 2664,
+            "frammoteProsent": 62.3,
+            "frammoteStemmegivingProsent": 63.1
+          }
+        },
+        {
+          "nr": "3415",
+          "navn": "Sør-Odal",
+          "2023": {
+            "stemmeberettigede": 6641,
+            "stemmer": 3844,
+            "stemmegivninger": 3859,
+            "frammoteProsent": 57.9,
+            "frammoteStemmegivingProsent": 58.1
+          },
+          "2019": {
+            "stemmeberettigede": 6496,
+            "stemmer": 3939,
+            "stemmegivninger": 3969,
+            "frammoteProsent": 60.6,
+            "frammoteStemmegivingProsent": 61.1
+          }
+        },
+        {
+          "nr": "3416",
+          "navn": "Eidskog",
+          "2023": {
+            "stemmeberettigede": 5179,
+            "stemmer": 2854,
+            "stemmegivninger": 2853,
+            "frammoteProsent": 55.1,
+            "frammoteStemmegivingProsent": 55.1
+          },
+          "2019": {
+            "stemmeberettigede": 5218,
+            "stemmer": 3224,
+            "stemmegivninger": 3240,
+            "frammoteProsent": 61.8,
+            "frammoteStemmegivingProsent": 62.1
+          }
+        },
+        {
+          "nr": "3417",
+          "navn": "Grue",
+          "2023": {
+            "stemmeberettigede": 3934,
+            "stemmer": 2127,
+            "stemmegivninger": 2142,
+            "frammoteProsent": 54.1,
+            "frammoteStemmegivingProsent": 54.4
+          },
+          "2019": {
+            "stemmeberettigede": 3996,
+            "stemmer": 2450,
+            "stemmegivninger": 2465,
+            "frammoteProsent": 61.3,
+            "frammoteStemmegivingProsent": 61.7
+          }
+        },
+        {
+          "nr": "3418",
+          "navn": "Åsnes",
+          "2023": {
+            "stemmeberettigede": 6045,
+            "stemmer": 3542,
+            "stemmegivninger": 3575,
+            "frammoteProsent": 58.6,
+            "frammoteStemmegivingProsent": 59.1
+          },
+          "2019": {
+            "stemmeberettigede": 6046,
+            "stemmer": 3689,
+            "stemmegivninger": 3722,
+            "frammoteProsent": 61.0,
+            "frammoteStemmegivingProsent": 61.6
+          }
+        },
+        {
+          "nr": "3419",
+          "navn": "Våler",
+          "2023": {
+            "stemmeberettigede": 3029,
+            "stemmer": 1764,
+            "stemmegivninger": 1783,
+            "frammoteProsent": 58.2,
+            "frammoteStemmegivingProsent": 58.9
+          },
+          "2019": {
+            "stemmeberettigede": 3075,
+            "stemmer": 2048,
+            "stemmegivninger": 2057,
+            "frammoteProsent": 66.6,
+            "frammoteStemmegivingProsent": 66.9
+          }
+        },
+        {
+          "nr": "3420",
+          "navn": "Elverum",
+          "2023": {
+            "stemmeberettigede": 17372,
+            "stemmer": 9804,
+            "stemmegivninger": 9870,
+            "frammoteProsent": 56.4,
+            "frammoteStemmegivingProsent": 56.8
+          },
+          "2019": {
+            "stemmeberettigede": 16890,
+            "stemmer": 10106,
+            "stemmegivninger": 10172,
+            "frammoteProsent": 59.8,
+            "frammoteStemmegivingProsent": 60.2
+          }
+        },
+        {
+          "nr": "3421",
+          "navn": "Trysil",
+          "2023": {
+            "stemmeberettigede": 5399,
+            "stemmer": 3520,
+            "stemmegivninger": 3548,
+            "frammoteProsent": 65.2,
+            "frammoteStemmegivingProsent": 65.7
+          },
+          "2019": {
+            "stemmeberettigede": 5449,
+            "stemmer": 3788,
+            "stemmegivninger": 3804,
+            "frammoteProsent": 69.5,
+            "frammoteStemmegivingProsent": 69.8
+          }
+        },
+        {
+          "nr": "3422",
+          "navn": "Åmot",
+          "2023": {
+            "stemmeberettigede": 3462,
+            "stemmer": 1965,
+            "stemmegivninger": 1990,
+            "frammoteProsent": 56.8,
+            "frammoteStemmegivingProsent": 57.5
+          },
+          "2019": {
+            "stemmeberettigede": 3551,
+            "stemmer": 2170,
+            "stemmegivninger": 2190,
+            "frammoteProsent": 61.1,
+            "frammoteStemmegivingProsent": 61.7
+          }
+        },
+        {
+          "nr": "3423",
+          "navn": "Stor-Elvdal",
+          "2023": {
+            "stemmeberettigede": 1914,
+            "stemmer": 1244,
+            "stemmegivninger": 1250,
+            "frammoteProsent": 65.0,
+            "frammoteStemmegivingProsent": 65.3
+          },
+          "2019": {
+            "stemmeberettigede": 2005,
+            "stemmer": 1350,
+            "stemmegivninger": 1358,
+            "frammoteProsent": 67.3,
+            "frammoteStemmegivingProsent": 67.7
+          }
+        },
+        {
+          "nr": "3424",
+          "navn": "Rendalen",
+          "2023": {
+            "stemmeberettigede": 1489,
+            "stemmer": 1104,
+            "stemmegivninger": 1112,
+            "frammoteProsent": 74.1,
+            "frammoteStemmegivingProsent": 74.7
+          },
+          "2019": {
+            "stemmeberettigede": 1503,
+            "stemmer": 1128,
+            "stemmegivninger": 1144,
+            "frammoteProsent": 75.0,
+            "frammoteStemmegivingProsent": 76.1
+          }
+        },
+        {
+          "nr": "3425",
+          "navn": "Engerdal",
+          "2023": {
+            "stemmeberettigede": 1073,
+            "stemmer": 786,
+            "stemmegivninger": 790,
+            "frammoteProsent": 73.3,
+            "frammoteStemmegivingProsent": 73.6
+          },
+          "2019": {
+            "stemmeberettigede": 1066,
+            "stemmer": 823,
+            "stemmegivninger": 828,
+            "frammoteProsent": 77.2,
+            "frammoteStemmegivingProsent": 77.7
+          }
+        },
+        {
+          "nr": "3426",
+          "navn": "Tolga",
+          "2023": {
+            "stemmeberettigede": 1198,
+            "stemmer": 891,
+            "stemmegivninger": 892,
+            "frammoteProsent": 74.4,
+            "frammoteStemmegivingProsent": 74.5
+          },
+          "2019": {
+            "stemmeberettigede": 1228,
+            "stemmer": 921,
+            "stemmegivninger": 924,
+            "frammoteProsent": 75.0,
+            "frammoteStemmegivingProsent": 75.2
+          }
+        },
+        {
+          "nr": "3427",
+          "navn": "Tynset",
+          "2023": {
+            "stemmeberettigede": 4411,
+            "stemmer": 2949,
+            "stemmegivninger": 2979,
+            "frammoteProsent": 66.9,
+            "frammoteStemmegivingProsent": 67.5
+          },
+          "2019": {
+            "stemmeberettigede": 4428,
+            "stemmer": 3031,
+            "stemmegivninger": 3050,
+            "frammoteProsent": 68.5,
+            "frammoteStemmegivingProsent": 68.9
+          }
+        },
+        {
+          "nr": "3428",
+          "navn": "Alvdal",
+          "2023": {
+            "stemmeberettigede": 1914,
+            "stemmer": 1353,
+            "stemmegivninger": 1361,
+            "frammoteProsent": 70.7,
+            "frammoteStemmegivingProsent": 71.1
+          },
+          "2019": {
+            "stemmeberettigede": 1888,
+            "stemmer": 1382,
+            "stemmegivninger": 1387,
+            "frammoteProsent": 73.2,
+            "frammoteStemmegivingProsent": 73.5
+          }
+        },
+        {
+          "nr": "3429",
+          "navn": "Folldal",
+          "2023": {
+            "stemmeberettigede": 1254,
+            "stemmer": 928,
+            "stemmegivninger": 936,
+            "frammoteProsent": 74.0,
+            "frammoteStemmegivingProsent": 74.6
+          },
+          "2019": {
+            "stemmeberettigede": 1295,
+            "stemmer": 1000,
+            "stemmegivninger": 1006,
+            "frammoteProsent": 77.2,
+            "frammoteStemmegivingProsent": 77.7
+          }
+        },
+        {
+          "nr": "3430",
+          "navn": "Os",
+          "2023": {
+            "stemmeberettigede": 1577,
+            "stemmer": 1101,
+            "stemmegivninger": 1113,
+            "frammoteProsent": 69.8,
+            "frammoteStemmegivingProsent": 70.6
+          },
+          "2019": {
+            "stemmeberettigede": 1592,
+            "stemmer": 1143,
+            "stemmegivninger": 1147,
+            "frammoteProsent": 71.8,
+            "frammoteStemmegivingProsent": 72.0
+          }
+        },
+        {
+          "nr": "3431",
+          "navn": "Dovre",
+          "2023": {
+            "stemmeberettigede": 2035,
+            "stemmer": 1231,
+            "stemmegivninger": 1240,
+            "frammoteProsent": 60.5,
+            "frammoteStemmegivingProsent": 60.9
+          },
+          "2019": {
+            "stemmeberettigede": 2175,
+            "stemmer": 1430,
+            "stemmegivninger": 1435,
+            "frammoteProsent": 65.7,
+            "frammoteStemmegivingProsent": 66.0
+          }
+        },
+        {
+          "nr": "3432",
+          "navn": "Lesja",
+          "2023": {
+            "stemmeberettigede": 1577,
+            "stemmer": 1032,
+            "stemmegivninger": 1038,
+            "frammoteProsent": 65.4,
+            "frammoteStemmegivingProsent": 65.8
+          },
+          "2019": {
+            "stemmeberettigede": 1583,
+            "stemmer": 1116,
+            "stemmegivninger": 1126,
+            "frammoteProsent": 70.5,
+            "frammoteStemmegivingProsent": 71.1
+          }
+        },
+        {
+          "nr": "3433",
+          "navn": "Skjåk",
+          "2023": {
+            "stemmeberettigede": 1793,
+            "stemmer": 1152,
+            "stemmegivninger": 1177,
+            "frammoteProsent": 64.2,
+            "frammoteStemmegivingProsent": 65.6
+          },
+          "2019": {
+            "stemmeberettigede": 1819,
+            "stemmer": 1282,
+            "stemmegivninger": 1283,
+            "frammoteProsent": 70.5,
+            "frammoteStemmegivingProsent": 70.5
+          }
+        },
+        {
+          "nr": "3434",
+          "navn": "Lom",
+          "2023": {
+            "stemmeberettigede": 1825,
+            "stemmer": 1251,
+            "stemmegivninger": 1252,
+            "frammoteProsent": 68.5,
+            "frammoteStemmegivingProsent": 68.6
+          },
+          "2019": {
+            "stemmeberettigede": 1835,
+            "stemmer": 1167,
+            "stemmegivninger": 1174,
+            "frammoteProsent": 63.6,
+            "frammoteStemmegivingProsent": 64.0
+          }
+        },
+        {
+          "nr": "3435",
+          "navn": "Vågå",
+          "2023": {
+            "stemmeberettigede": 2857,
+            "stemmer": 1904,
+            "stemmegivninger": 1912,
+            "frammoteProsent": 66.6,
+            "frammoteStemmegivingProsent": 66.9
+          },
+          "2019": {
+            "stemmeberettigede": 2899,
+            "stemmer": 1998,
+            "stemmegivninger": 2008,
+            "frammoteProsent": 68.9,
+            "frammoteStemmegivingProsent": 69.3
+          }
+        },
+        {
+          "nr": "3436",
+          "navn": "Nord-Fron",
+          "2023": {
+            "stemmeberettigede": 4547,
+            "stemmer": 2594,
+            "stemmegivninger": 2606,
+            "frammoteProsent": 57.0,
+            "frammoteStemmegivingProsent": 57.3
+          },
+          "2019": {
+            "stemmeberettigede": 4667,
+            "stemmer": 2925,
+            "stemmegivninger": 2945,
+            "frammoteProsent": 62.7,
+            "frammoteStemmegivingProsent": 63.1
+          }
+        },
+        {
+          "nr": "3437",
+          "navn": "Sel",
+          "2023": {
+            "stemmeberettigede": 4539,
+            "stemmer": 2689,
+            "stemmegivninger": 2726,
+            "frammoteProsent": 59.2,
+            "frammoteStemmegivingProsent": 60.1
+          },
+          "2019": {
+            "stemmeberettigede": 4725,
+            "stemmer": 3311,
+            "stemmegivninger": 3339,
+            "frammoteProsent": 70.1,
+            "frammoteStemmegivingProsent": 70.7
+          }
+        },
+        {
+          "nr": "3438",
+          "navn": "Sør-Fron",
+          "2023": {
+            "stemmeberettigede": 2479,
+            "stemmer": 1561,
+            "stemmegivninger": 1578,
+            "frammoteProsent": 63.0,
+            "frammoteStemmegivingProsent": 63.7
+          },
+          "2019": {
+            "stemmeberettigede": 2487,
+            "stemmer": 1572,
+            "stemmegivninger": 1581,
+            "frammoteProsent": 63.2,
+            "frammoteStemmegivingProsent": 63.6
+          }
+        },
+        {
+          "nr": "3439",
+          "navn": "Ringebu",
+          "2023": {
+            "stemmeberettigede": 3551,
+            "stemmer": 2217,
+            "stemmegivninger": 2229,
+            "frammoteProsent": 62.4,
+            "frammoteStemmegivingProsent": 62.8
+          },
+          "2019": {
+            "stemmeberettigede": 3597,
+            "stemmer": 2244,
+            "stemmegivninger": 2257,
+            "frammoteProsent": 62.4,
+            "frammoteStemmegivingProsent": 62.7
+          }
+        },
+        {
+          "nr": "3440",
+          "navn": "Øyer",
+          "2023": {
+            "stemmeberettigede": 4053,
+            "stemmer": 2436,
+            "stemmegivninger": 2453,
+            "frammoteProsent": 60.1,
+            "frammoteStemmegivingProsent": 60.5
+          },
+          "2019": {
+            "stemmeberettigede": 4113,
+            "stemmer": 2646,
+            "stemmegivninger": 2665,
+            "frammoteProsent": 64.3,
+            "frammoteStemmegivingProsent": 64.8
+          }
+        },
+        {
+          "nr": "3441",
+          "navn": "Gausdal",
+          "2023": {
+            "stemmeberettigede": 5080,
+            "stemmer": 2848,
+            "stemmegivninger": 2880,
+            "frammoteProsent": 56.1,
+            "frammoteStemmegivingProsent": 56.7
+          },
+          "2019": {
+            "stemmeberettigede": 5027,
+            "stemmer": 3137,
+            "stemmegivninger": 3177,
+            "frammoteProsent": 62.4,
+            "frammoteStemmegivingProsent": 63.2
+          }
+        },
+        {
+          "nr": "3442",
+          "navn": "Østre Toten",
+          "2023": {
+            "stemmeberettigede": 12059,
+            "stemmer": 6846,
+            "stemmegivninger": 6873,
+            "frammoteProsent": 56.8,
+            "frammoteStemmegivingProsent": 57.0
+          },
+          "2019": {
+            "stemmeberettigede": 12079,
+            "stemmer": 7303,
+            "stemmegivninger": 7329,
+            "frammoteProsent": 60.5,
+            "frammoteStemmegivingProsent": 60.7
+          }
+        },
+        {
+          "nr": "3443",
+          "navn": "Vestre Toten",
+          "2023": {
+            "stemmeberettigede": 11181,
+            "stemmer": 6299,
+            "stemmegivninger": 6349,
+            "frammoteProsent": 56.3,
+            "frammoteStemmegivingProsent": 56.8
+          },
+          "2019": {
+            "stemmeberettigede": 10905,
+            "stemmer": 6618,
+            "stemmegivninger": 6698,
+            "frammoteProsent": 60.7,
+            "frammoteStemmegivingProsent": 61.4
+          }
+        },
+        {
+          "nr": "3446",
+          "navn": "Gran",
+          "2023": {
+            "stemmeberettigede": 11106,
+            "stemmer": 6931,
+            "stemmegivninger": 6959,
+            "frammoteProsent": 62.4,
+            "frammoteStemmegivingProsent": 62.7
+          },
+          "2019": {
+            "stemmeberettigede": 10964,
+            "stemmer": 6980,
+            "stemmegivninger": 7004,
+            "frammoteProsent": 63.7,
+            "frammoteStemmegivingProsent": 63.9
+          }
+        },
+        {
+          "nr": "3447",
+          "navn": "Søndre Land",
+          "2023": {
+            "stemmeberettigede": 4553,
+            "stemmer": 2577,
+            "stemmegivninger": 2598,
+            "frammoteProsent": 56.6,
+            "frammoteStemmegivingProsent": 57.1
+          },
+          "2019": {
+            "stemmeberettigede": 4597,
+            "stemmer": 2746,
+            "stemmegivninger": 2764,
+            "frammoteProsent": 59.7,
+            "frammoteStemmegivingProsent": 60.1
+          }
+        },
+        {
+          "nr": "3448",
+          "navn": "Nordre Land",
+          "2023": {
+            "stemmeberettigede": 5298,
+            "stemmer": 3178,
+            "stemmegivninger": 3189,
+            "frammoteProsent": 60.0,
+            "frammoteStemmegivingProsent": 60.2
+          },
+          "2019": {
+            "stemmeberettigede": 5404,
+            "stemmer": 3373,
+            "stemmegivninger": 3398,
+            "frammoteProsent": 62.4,
+            "frammoteStemmegivingProsent": 62.9
+          }
+        },
+        {
+          "nr": "3449",
+          "navn": "Sør-Aurdal",
+          "2023": {
+            "stemmeberettigede": 2359,
+            "stemmer": 1404,
+            "stemmegivninger": 1416,
+            "frammoteProsent": 59.5,
+            "frammoteStemmegivingProsent": 60.0
+          },
+          "2019": {
+            "stemmeberettigede": 2421,
+            "stemmer": 1575,
+            "stemmegivninger": 1587,
+            "frammoteProsent": 65.1,
+            "frammoteStemmegivingProsent": 65.6
+          }
+        },
+        {
+          "nr": "3450",
+          "navn": "Etnedal",
+          "2023": {
+            "stemmeberettigede": 1023,
+            "stemmer": 647,
+            "stemmegivninger": 656,
+            "frammoteProsent": 63.2,
+            "frammoteStemmegivingProsent": 64.1
+          },
+          "2019": {
+            "stemmeberettigede": 1061,
+            "stemmer": 738,
+            "stemmegivninger": 740,
+            "frammoteProsent": 69.6,
+            "frammoteStemmegivingProsent": 69.7
+          }
+        },
+        {
+          "nr": "3451",
+          "navn": "Nord-Aurdal",
+          "2023": {
+            "stemmeberettigede": 5163,
+            "stemmer": 2909,
+            "stemmegivninger": 2923,
+            "frammoteProsent": 56.3,
+            "frammoteStemmegivingProsent": 56.6
+          },
+          "2019": {
+            "stemmeberettigede": 5250,
+            "stemmer": 3188,
+            "stemmegivninger": 3200,
+            "frammoteProsent": 60.7,
+            "frammoteStemmegivingProsent": 61.0
+          }
+        },
+        {
+          "nr": "3452",
+          "navn": "Vestre Slidre",
+          "2023": {
+            "stemmeberettigede": 1714,
+            "stemmer": 1042,
+            "stemmegivninger": 1054,
+            "frammoteProsent": 60.8,
+            "frammoteStemmegivingProsent": 61.5
+          },
+          "2019": {
+            "stemmeberettigede": 1699,
+            "stemmer": 1101,
+            "stemmegivninger": 1109,
+            "frammoteProsent": 64.8,
+            "frammoteStemmegivingProsent": 65.3
+          }
+        },
+        {
+          "nr": "3453",
+          "navn": "Øystre Slidre",
+          "2023": {
+            "stemmeberettigede": 2624,
+            "stemmer": 1504,
+            "stemmegivninger": 1515,
+            "frammoteProsent": 57.3,
+            "frammoteStemmegivingProsent": 57.7
+          },
+          "2019": {
+            "stemmeberettigede": 2572,
+            "stemmer": 1596,
+            "stemmegivninger": 1614,
+            "frammoteProsent": 62.1,
+            "frammoteStemmegivingProsent": 62.8
+          }
+        },
+        {
+          "nr": "3454",
+          "navn": "Vang",
+          "2023": {
+            "stemmeberettigede": 1249,
+            "stemmer": 868,
+            "stemmegivninger": 877,
+            "frammoteProsent": 69.5,
+            "frammoteStemmegivingProsent": 70.2
+          },
+          "2019": {
+            "stemmeberettigede": 1240,
+            "stemmer": 897,
+            "stemmegivninger": 904,
+            "frammoteProsent": 72.3,
+            "frammoteStemmegivingProsent": 72.9
+          }
+        }
+      ]
     },
-    "2019": {
-      "stemmeberettigede": 300592,
-      "stemmer": 189190,
-      "frammoteProsent": 62.9
+    "fy": {
+      "navn": "Fylkestingsvalget",
+      "kilde": "https://valgresultat.no/valg/2023/fy/innlandet",
+      "fylke": {
+        "navn": "Innlandet",
+        "2023": {
+          "stemmeberettigede": 303314,
+          "stemmer": 162301,
+          "stemmegivninger": 180607,
+          "frammoteProsent": 53.5,
+          "frammoteStemmegivingProsent": 59.5
+        },
+        "2019": {
+          "stemmeberettigede": 300592,
+          "stemmer": 170218,
+          "stemmegivninger": 190221,
+          "frammoteProsent": 56.6,
+          "frammoteStemmegivingProsent": 63.3
+        }
+      },
+      "kommuner": [
+        {
+          "nr": "3401",
+          "navn": "Kongsvinger",
+          "2023": {
+            "stemmeberettigede": 14846,
+            "stemmer": 7322,
+            "stemmegivninger": 8105,
+            "frammoteProsent": 49.3,
+            "frammoteStemmegivingProsent": 54.6
+          },
+          "2019": {
+            "stemmeberettigede": 14655,
+            "stemmer": 7879,
+            "stemmegivninger": 8783,
+            "frammoteProsent": 53.8,
+            "frammoteStemmegivingProsent": 59.9
+          }
+        },
+        {
+          "nr": "3403",
+          "navn": "Hamar",
+          "2023": {
+            "stemmeberettigede": 26304,
+            "stemmer": 15241,
+            "stemmegivninger": 16325,
+            "frammoteProsent": 57.9,
+            "frammoteStemmegivingProsent": 62.1
+          },
+          "2019": {
+            "stemmeberettigede": 25180,
+            "stemmer": 14856,
+            "stemmegivninger": 16219,
+            "frammoteProsent": 59.0,
+            "frammoteStemmegivingProsent": 64.4
+          }
+        },
+        {
+          "nr": "3405",
+          "navn": "Lillehammer",
+          "2023": {
+            "stemmeberettigede": 23063,
+            "stemmer": 13334,
+            "stemmegivninger": 14117,
+            "frammoteProsent": 57.8,
+            "frammoteStemmegivingProsent": 61.2
+          },
+          "2019": {
+            "stemmeberettigede": 22652,
+            "stemmer": 13545,
+            "stemmegivninger": 14555,
+            "frammoteProsent": 59.8,
+            "frammoteStemmegivingProsent": 64.3
+          }
+        },
+        {
+          "nr": "3407",
+          "navn": "Gjøvik",
+          "2023": {
+            "stemmeberettigede": 24654,
+            "stemmer": 13115,
+            "stemmegivninger": 13811,
+            "frammoteProsent": 53.2,
+            "frammoteStemmegivingProsent": 56.0
+          },
+          "2019": {
+            "stemmeberettigede": 24504,
+            "stemmer": 13546,
+            "stemmegivninger": 14436,
+            "frammoteProsent": 55.3,
+            "frammoteStemmegivingProsent": 58.9
+          }
+        },
+        {
+          "nr": "3411",
+          "navn": "Ringsaker",
+          "2023": {
+            "stemmeberettigede": 28426,
+            "stemmer": 14924,
+            "stemmegivninger": 15860,
+            "frammoteProsent": 52.5,
+            "frammoteStemmegivingProsent": 55.8
+          },
+          "2019": {
+            "stemmeberettigede": 27660,
+            "stemmer": 14999,
+            "stemmegivninger": 16371,
+            "frammoteProsent": 54.2,
+            "frammoteStemmegivingProsent": 59.2
+          }
+        },
+        {
+          "nr": "3412",
+          "navn": "Løten",
+          "2023": {
+            "stemmeberettigede": 6278,
+            "stemmer": 3379,
+            "stemmegivninger": 3774,
+            "frammoteProsent": 53.8,
+            "frammoteStemmegivingProsent": 60.1
+          },
+          "2019": {
+            "stemmeberettigede": 6164,
+            "stemmer": 3387,
+            "stemmegivninger": 3983,
+            "frammoteProsent": 54.9,
+            "frammoteStemmegivingProsent": 64.6
+          }
+        },
+        {
+          "nr": "3413",
+          "navn": "Stange",
+          "2023": {
+            "stemmeberettigede": 16943,
+            "stemmer": 9752,
+            "stemmegivninger": 10515,
+            "frammoteProsent": 57.6,
+            "frammoteStemmegivingProsent": 62.1
+          },
+          "2019": {
+            "stemmeberettigede": 16710,
+            "stemmer": 10350,
+            "stemmegivninger": 11411,
+            "frammoteProsent": 61.9,
+            "frammoteStemmegivingProsent": 68.3
+          }
+        },
+        {
+          "nr": "3414",
+          "navn": "Nord-Odal",
+          "2023": {
+            "stemmeberettigede": 4244,
+            "stemmer": 2201,
+            "stemmegivninger": 2520,
+            "frammoteProsent": 51.9,
+            "frammoteStemmegivingProsent": 59.4
+          },
+          "2019": {
+            "stemmeberettigede": 4222,
+            "stemmer": 2398,
+            "stemmegivninger": 2664,
+            "frammoteProsent": 56.8,
+            "frammoteStemmegivingProsent": 63.1
+          }
+        },
+        {
+          "nr": "3415",
+          "navn": "Sør-Odal",
+          "2023": {
+            "stemmeberettigede": 6641,
+            "stemmer": 3373,
+            "stemmegivninger": 3859,
+            "frammoteProsent": 50.8,
+            "frammoteStemmegivingProsent": 58.1
+          },
+          "2019": {
+            "stemmeberettigede": 6496,
+            "stemmer": 3481,
+            "stemmegivninger": 3969,
+            "frammoteProsent": 53.6,
+            "frammoteStemmegivingProsent": 61.1
+          }
+        },
+        {
+          "nr": "3416",
+          "navn": "Eidskog",
+          "2023": {
+            "stemmeberettigede": 5179,
+            "stemmer": 2333,
+            "stemmegivninger": 2880,
+            "frammoteProsent": 45.0,
+            "frammoteStemmegivingProsent": 55.6
+          },
+          "2019": {
+            "stemmeberettigede": 5218,
+            "stemmer": 2631,
+            "stemmegivninger": 3240,
+            "frammoteProsent": 50.4,
+            "frammoteStemmegivingProsent": 62.1
+          }
+        },
+        {
+          "nr": "3417",
+          "navn": "Grue",
+          "2023": {
+            "stemmeberettigede": 3934,
+            "stemmer": 1919,
+            "stemmegivninger": 2142,
+            "frammoteProsent": 48.8,
+            "frammoteStemmegivingProsent": 54.4
+          },
+          "2019": {
+            "stemmeberettigede": 3996,
+            "stemmer": 2165,
+            "stemmegivninger": 2464,
+            "frammoteProsent": 54.2,
+            "frammoteStemmegivingProsent": 61.7
+          }
+        },
+        {
+          "nr": "3418",
+          "navn": "Åsnes",
+          "2023": {
+            "stemmeberettigede": 6045,
+            "stemmer": 2959,
+            "stemmegivninger": 3575,
+            "frammoteProsent": 48.9,
+            "frammoteStemmegivingProsent": 59.1
+          },
+          "2019": {
+            "stemmeberettigede": 6046,
+            "stemmer": 3087,
+            "stemmegivninger": 3722,
+            "frammoteProsent": 51.1,
+            "frammoteStemmegivingProsent": 61.6
+          }
+        },
+        {
+          "nr": "3419",
+          "navn": "Våler",
+          "2023": {
+            "stemmeberettigede": 3029,
+            "stemmer": 1469,
+            "stemmegivninger": 1783,
+            "frammoteProsent": 48.5,
+            "frammoteStemmegivingProsent": 58.9
+          },
+          "2019": {
+            "stemmeberettigede": 3075,
+            "stemmer": 1632,
+            "stemmegivninger": 2057,
+            "frammoteProsent": 53.1,
+            "frammoteStemmegivingProsent": 66.9
+          }
+        },
+        {
+          "nr": "3420",
+          "navn": "Elverum",
+          "2023": {
+            "stemmeberettigede": 17372,
+            "stemmer": 9123,
+            "stemmegivninger": 9870,
+            "frammoteProsent": 52.5,
+            "frammoteStemmegivingProsent": 56.8
+          },
+          "2019": {
+            "stemmeberettigede": 16890,
+            "stemmer": 9243,
+            "stemmegivninger": 10172,
+            "frammoteProsent": 54.7,
+            "frammoteStemmegivingProsent": 60.2
+          }
+        },
+        {
+          "nr": "3421",
+          "navn": "Trysil",
+          "2023": {
+            "stemmeberettigede": 5399,
+            "stemmer": 3172,
+            "stemmegivninger": 3548,
+            "frammoteProsent": 58.8,
+            "frammoteStemmegivingProsent": 65.7
+          },
+          "2019": {
+            "stemmeberettigede": 5449,
+            "stemmer": 3363,
+            "stemmegivninger": 3804,
+            "frammoteProsent": 61.7,
+            "frammoteStemmegivingProsent": 69.8
+          }
+        },
+        {
+          "nr": "3422",
+          "navn": "Åmot",
+          "2023": {
+            "stemmeberettigede": 3462,
+            "stemmer": 1664,
+            "stemmegivninger": 1990,
+            "frammoteProsent": 48.1,
+            "frammoteStemmegivingProsent": 57.5
+          },
+          "2019": {
+            "stemmeberettigede": 3551,
+            "stemmer": 1777,
+            "stemmegivninger": 2190,
+            "frammoteProsent": 50.0,
+            "frammoteStemmegivingProsent": 61.7
+          }
+        },
+        {
+          "nr": "3423",
+          "navn": "Stor-Elvdal",
+          "2023": {
+            "stemmeberettigede": 1914,
+            "stemmer": 1097,
+            "stemmegivninger": 1250,
+            "frammoteProsent": 57.3,
+            "frammoteStemmegivingProsent": 65.3
+          },
+          "2019": {
+            "stemmeberettigede": 2005,
+            "stemmer": 1235,
+            "stemmegivninger": 1358,
+            "frammoteProsent": 61.6,
+            "frammoteStemmegivingProsent": 67.7
+          }
+        },
+        {
+          "nr": "3424",
+          "navn": "Rendalen",
+          "2023": {
+            "stemmeberettigede": 1489,
+            "stemmer": 903,
+            "stemmegivninger": 1112,
+            "frammoteProsent": 60.6,
+            "frammoteStemmegivingProsent": 74.7
+          },
+          "2019": {
+            "stemmeberettigede": 1503,
+            "stemmer": 995,
+            "stemmegivninger": 1144,
+            "frammoteProsent": 66.2,
+            "frammoteStemmegivingProsent": 76.1
+          }
+        },
+        {
+          "nr": "3425",
+          "navn": "Engerdal",
+          "2023": {
+            "stemmeberettigede": 1073,
+            "stemmer": 689,
+            "stemmegivninger": 790,
+            "frammoteProsent": 64.2,
+            "frammoteStemmegivingProsent": 73.6
+          },
+          "2019": {
+            "stemmeberettigede": 1066,
+            "stemmer": 736,
+            "stemmegivninger": 828,
+            "frammoteProsent": 69.0,
+            "frammoteStemmegivingProsent": 77.7
+          }
+        },
+        {
+          "nr": "3426",
+          "navn": "Tolga",
+          "2023": {
+            "stemmeberettigede": 1198,
+            "stemmer": 762,
+            "stemmegivninger": 892,
+            "frammoteProsent": 63.6,
+            "frammoteStemmegivingProsent": 74.5
+          },
+          "2019": {
+            "stemmeberettigede": 1228,
+            "stemmer": 806,
+            "stemmegivninger": 924,
+            "frammoteProsent": 65.6,
+            "frammoteStemmegivingProsent": 75.2
+          }
+        },
+        {
+          "nr": "3427",
+          "navn": "Tynset",
+          "2023": {
+            "stemmeberettigede": 4411,
+            "stemmer": 2512,
+            "stemmegivninger": 2979,
+            "frammoteProsent": 56.9,
+            "frammoteStemmegivingProsent": 67.5
+          },
+          "2019": {
+            "stemmeberettigede": 4428,
+            "stemmer": 2740,
+            "stemmegivninger": 3050,
+            "frammoteProsent": 61.9,
+            "frammoteStemmegivingProsent": 68.9
+          }
+        },
+        {
+          "nr": "3428",
+          "navn": "Alvdal",
+          "2023": {
+            "stemmeberettigede": 1914,
+            "stemmer": 1154,
+            "stemmegivninger": 1361,
+            "frammoteProsent": 60.3,
+            "frammoteStemmegivingProsent": 71.1
+          },
+          "2019": {
+            "stemmeberettigede": 1888,
+            "stemmer": 1110,
+            "stemmegivninger": 1387,
+            "frammoteProsent": 58.8,
+            "frammoteStemmegivingProsent": 73.5
+          }
+        },
+        {
+          "nr": "3429",
+          "navn": "Folldal",
+          "2023": {
+            "stemmeberettigede": 1254,
+            "stemmer": 772,
+            "stemmegivninger": 936,
+            "frammoteProsent": 61.6,
+            "frammoteStemmegivingProsent": 74.6
+          },
+          "2019": {
+            "stemmeberettigede": 1295,
+            "stemmer": 855,
+            "stemmegivninger": 1006,
+            "frammoteProsent": 66.0,
+            "frammoteStemmegivingProsent": 77.7
+          }
+        },
+        {
+          "nr": "3430",
+          "navn": "Os",
+          "2023": {
+            "stemmeberettigede": 1577,
+            "stemmer": 929,
+            "stemmegivninger": 1113,
+            "frammoteProsent": 58.9,
+            "frammoteStemmegivingProsent": 70.6
+          },
+          "2019": {
+            "stemmeberettigede": 1592,
+            "stemmer": 991,
+            "stemmegivninger": 1147,
+            "frammoteProsent": 62.2,
+            "frammoteStemmegivingProsent": 72.0
+          }
+        },
+        {
+          "nr": "3431",
+          "navn": "Dovre",
+          "2023": {
+            "stemmeberettigede": 2035,
+            "stemmer": 928,
+            "stemmegivninger": 1240,
+            "frammoteProsent": 45.6,
+            "frammoteStemmegivingProsent": 60.9
+          },
+          "2019": {
+            "stemmeberettigede": 2175,
+            "stemmer": 1130,
+            "stemmegivninger": 1435,
+            "frammoteProsent": 52.0,
+            "frammoteStemmegivingProsent": 66.0
+          }
+        },
+        {
+          "nr": "3432",
+          "navn": "Lesja",
+          "2023": {
+            "stemmeberettigede": 1577,
+            "stemmer": 796,
+            "stemmegivninger": 1038,
+            "frammoteProsent": 50.5,
+            "frammoteStemmegivingProsent": 65.8
+          },
+          "2019": {
+            "stemmeberettigede": 1583,
+            "stemmer": 931,
+            "stemmegivninger": 1126,
+            "frammoteProsent": 58.8,
+            "frammoteStemmegivingProsent": 71.1
+          }
+        },
+        {
+          "nr": "3433",
+          "navn": "Skjåk",
+          "2023": {
+            "stemmeberettigede": 1793,
+            "stemmer": 884,
+            "stemmegivninger": 1177,
+            "frammoteProsent": 49.3,
+            "frammoteStemmegivingProsent": 65.6
+          },
+          "2019": {
+            "stemmeberettigede": 1819,
+            "stemmer": 1045,
+            "stemmegivninger": 1283,
+            "frammoteProsent": 57.4,
+            "frammoteStemmegivingProsent": 70.5
+          }
+        },
+        {
+          "nr": "3434",
+          "navn": "Lom",
+          "2023": {
+            "stemmeberettigede": 1825,
+            "stemmer": 1032,
+            "stemmegivninger": 1252,
+            "frammoteProsent": 56.5,
+            "frammoteStemmegivingProsent": 68.6
+          },
+          "2019": {
+            "stemmeberettigede": 1835,
+            "stemmer": 1065,
+            "stemmegivninger": 1174,
+            "frammoteProsent": 58.0,
+            "frammoteStemmegivingProsent": 64.0
+          }
+        },
+        {
+          "nr": "3435",
+          "navn": "Vågå",
+          "2023": {
+            "stemmeberettigede": 2857,
+            "stemmer": 1647,
+            "stemmegivninger": 1912,
+            "frammoteProsent": 57.6,
+            "frammoteStemmegivingProsent": 66.9
+          },
+          "2019": {
+            "stemmeberettigede": 2899,
+            "stemmer": 1824,
+            "stemmegivninger": 2008,
+            "frammoteProsent": 62.9,
+            "frammoteStemmegivingProsent": 69.3
+          }
+        },
+        {
+          "nr": "3436",
+          "navn": "Nord-Fron",
+          "2023": {
+            "stemmeberettigede": 4547,
+            "stemmer": 2240,
+            "stemmegivninger": 2606,
+            "frammoteProsent": 49.3,
+            "frammoteStemmegivingProsent": 57.3
+          },
+          "2019": {
+            "stemmeberettigede": 4667,
+            "stemmer": 2529,
+            "stemmegivninger": 2945,
+            "frammoteProsent": 54.2,
+            "frammoteStemmegivingProsent": 63.1
+          }
+        },
+        {
+          "nr": "3437",
+          "navn": "Sel",
+          "2023": {
+            "stemmeberettigede": 4539,
+            "stemmer": 2112,
+            "stemmegivninger": 2726,
+            "frammoteProsent": 46.5,
+            "frammoteStemmegivingProsent": 60.1
+          },
+          "2019": {
+            "stemmeberettigede": 4725,
+            "stemmer": 2767,
+            "stemmegivninger": 3339,
+            "frammoteProsent": 58.6,
+            "frammoteStemmegivingProsent": 70.7
+          }
+        },
+        {
+          "nr": "3438",
+          "navn": "Sør-Fron",
+          "2023": {
+            "stemmeberettigede": 2479,
+            "stemmer": 1353,
+            "stemmegivninger": 1578,
+            "frammoteProsent": 54.6,
+            "frammoteStemmegivingProsent": 63.7
+          },
+          "2019": {
+            "stemmeberettigede": 2487,
+            "stemmer": 1422,
+            "stemmegivninger": 1581,
+            "frammoteProsent": 57.2,
+            "frammoteStemmegivingProsent": 63.6
+          }
+        },
+        {
+          "nr": "3439",
+          "navn": "Ringebu",
+          "2023": {
+            "stemmeberettigede": 3551,
+            "stemmer": 1771,
+            "stemmegivninger": 2229,
+            "frammoteProsent": 49.9,
+            "frammoteStemmegivingProsent": 62.8
+          },
+          "2019": {
+            "stemmeberettigede": 3597,
+            "stemmer": 1968,
+            "stemmegivninger": 2257,
+            "frammoteProsent": 54.7,
+            "frammoteStemmegivingProsent": 62.7
+          }
+        },
+        {
+          "nr": "3440",
+          "navn": "Øyer",
+          "2023": {
+            "stemmeberettigede": 4053,
+            "stemmer": 2188,
+            "stemmegivninger": 2453,
+            "frammoteProsent": 54.0,
+            "frammoteStemmegivingProsent": 60.5
+          },
+          "2019": {
+            "stemmeberettigede": 4113,
+            "stemmer": 2385,
+            "stemmegivninger": 2665,
+            "frammoteProsent": 58.0,
+            "frammoteStemmegivingProsent": 64.8
+          }
+        },
+        {
+          "nr": "3441",
+          "navn": "Gausdal",
+          "2023": {
+            "stemmeberettigede": 5080,
+            "stemmer": 2501,
+            "stemmegivninger": 2880,
+            "frammoteProsent": 49.2,
+            "frammoteStemmegivingProsent": 56.7
+          },
+          "2019": {
+            "stemmeberettigede": 5027,
+            "stemmer": 2790,
+            "stemmegivninger": 3177,
+            "frammoteProsent": 55.5,
+            "frammoteStemmegivingProsent": 63.2
+          }
+        },
+        {
+          "nr": "3442",
+          "navn": "Østre Toten",
+          "2023": {
+            "stemmeberettigede": 12059,
+            "stemmer": 6444,
+            "stemmegivninger": 6873,
+            "frammoteProsent": 53.4,
+            "frammoteStemmegivingProsent": 57.0
+          },
+          "2019": {
+            "stemmeberettigede": 12079,
+            "stemmer": 6669,
+            "stemmegivninger": 7329,
+            "frammoteProsent": 55.2,
+            "frammoteStemmegivingProsent": 60.7
+          }
+        },
+        {
+          "nr": "3443",
+          "navn": "Vestre Toten",
+          "2023": {
+            "stemmeberettigede": 11181,
+            "stemmer": 5707,
+            "stemmegivninger": 6349,
+            "frammoteProsent": 51.0,
+            "frammoteStemmegivingProsent": 56.8
+          },
+          "2019": {
+            "stemmeberettigede": 10905,
+            "stemmer": 6128,
+            "stemmegivninger": 6698,
+            "frammoteProsent": 56.2,
+            "frammoteStemmegivingProsent": 61.4
+          }
+        },
+        {
+          "nr": "3446",
+          "navn": "Gran",
+          "2023": {
+            "stemmeberettigede": 11106,
+            "stemmer": 6405,
+            "stemmegivninger": 6959,
+            "frammoteProsent": 57.7,
+            "frammoteStemmegivingProsent": 62.7
+          },
+          "2019": {
+            "stemmeberettigede": 10964,
+            "stemmer": 6491,
+            "stemmegivninger": 7004,
+            "frammoteProsent": 59.2,
+            "frammoteStemmegivingProsent": 63.9
+          }
+        },
+        {
+          "nr": "3447",
+          "navn": "Søndre Land",
+          "2023": {
+            "stemmeberettigede": 4553,
+            "stemmer": 2341,
+            "stemmegivninger": 2598,
+            "frammoteProsent": 51.4,
+            "frammoteStemmegivingProsent": 57.1
+          },
+          "2019": {
+            "stemmeberettigede": 4597,
+            "stemmer": 2480,
+            "stemmegivninger": 2764,
+            "frammoteProsent": 53.9,
+            "frammoteStemmegivingProsent": 60.1
+          }
+        },
+        {
+          "nr": "3448",
+          "navn": "Nordre Land",
+          "2023": {
+            "stemmeberettigede": 5298,
+            "stemmer": 2694,
+            "stemmegivninger": 3189,
+            "frammoteProsent": 50.8,
+            "frammoteStemmegivingProsent": 60.2
+          },
+          "2019": {
+            "stemmeberettigede": 5404,
+            "stemmer": 2802,
+            "stemmegivninger": 3398,
+            "frammoteProsent": 51.9,
+            "frammoteStemmegivingProsent": 62.9
+          }
+        },
+        {
+          "nr": "3449",
+          "navn": "Sør-Aurdal",
+          "2023": {
+            "stemmeberettigede": 2359,
+            "stemmer": 1213,
+            "stemmegivninger": 1416,
+            "frammoteProsent": 51.4,
+            "frammoteStemmegivingProsent": 60.0
+          },
+          "2019": {
+            "stemmeberettigede": 2421,
+            "stemmer": 1392,
+            "stemmegivninger": 1587,
+            "frammoteProsent": 57.5,
+            "frammoteStemmegivingProsent": 65.6
+          }
+        },
+        {
+          "nr": "3450",
+          "navn": "Etnedal",
+          "2023": {
+            "stemmeberettigede": 1023,
+            "stemmer": 487,
+            "stemmegivninger": 656,
+            "frammoteProsent": 47.6,
+            "frammoteStemmegivingProsent": 64.1
+          },
+          "2019": {
+            "stemmeberettigede": 1061,
+            "stemmer": 620,
+            "stemmegivninger": 740,
+            "frammoteProsent": 58.4,
+            "frammoteStemmegivingProsent": 69.7
+          }
+        },
+        {
+          "nr": "3451",
+          "navn": "Nord-Aurdal",
+          "2023": {
+            "stemmeberettigede": 5163,
+            "stemmer": 2584,
+            "stemmegivninger": 2923,
+            "frammoteProsent": 50.0,
+            "frammoteStemmegivingProsent": 56.6
+          },
+          "2019": {
+            "stemmeberettigede": 5250,
+            "stemmer": 2928,
+            "stemmegivninger": 3200,
+            "frammoteProsent": 55.8,
+            "frammoteStemmegivingProsent": 61.0
+          }
+        },
+        {
+          "nr": "3452",
+          "navn": "Vestre Slidre",
+          "2023": {
+            "stemmeberettigede": 1714,
+            "stemmer": 909,
+            "stemmegivninger": 1054,
+            "frammoteProsent": 53.0,
+            "frammoteStemmegivingProsent": 61.5
+          },
+          "2019": {
+            "stemmeberettigede": 1699,
+            "stemmer": 986,
+            "stemmegivninger": 1109,
+            "frammoteProsent": 58.0,
+            "frammoteStemmegivingProsent": 65.3
+          }
+        },
+        {
+          "nr": "3453",
+          "navn": "Øystre Slidre",
+          "2023": {
+            "stemmeberettigede": 2624,
+            "stemmer": 1351,
+            "stemmegivninger": 1515,
+            "frammoteProsent": 51.5,
+            "frammoteStemmegivingProsent": 57.7
+          },
+          "2019": {
+            "stemmeberettigede": 2572,
+            "stemmer": 1409,
+            "stemmegivninger": 1614,
+            "frammoteProsent": 54.8,
+            "frammoteStemmegivingProsent": 62.8
+          }
+        },
+        {
+          "nr": "3454",
+          "navn": "Vang",
+          "2023": {
+            "stemmeberettigede": 1249,
+            "stemmer": 616,
+            "stemmegivninger": 877,
+            "frammoteProsent": 49.3,
+            "frammoteStemmegivingProsent": 70.2
+          },
+          "2019": {
+            "stemmeberettigede": 1240,
+            "stemmer": 650,
+            "stemmegivninger": 904,
+            "frammoteProsent": 52.4,
+            "frammoteStemmegivingProsent": 72.9
+          }
+        }
+      ]
     }
-  },
-  "kommuner": [
-    {
-      "nr": "3401",
-      "navn": "Kongsvinger",
-      "2023": {
-        "stemmeberettigede": 14846,
-        "stemmer": 8064,
-        "frammoteProsent": 54.3
-      },
-      "2019": {
-        "stemmeberettigede": 14655,
-        "stemmer": 8811,
-        "frammoteProsent": 60.1
-      }
-    },
-    {
-      "nr": "3403",
-      "navn": "Hamar",
-      "2023": {
-        "stemmeberettigede": 26304,
-        "stemmer": 16261,
-        "frammoteProsent": 61.8
-      },
-      "2019": {
-        "stemmeberettigede": 25180,
-        "stemmer": 16169,
-        "frammoteProsent": 64.2
-      }
-    },
-    {
-      "nr": "3405",
-      "navn": "Lillehammer",
-      "2023": {
-        "stemmeberettigede": 23063,
-        "stemmer": 14073,
-        "frammoteProsent": 61.0
-      },
-      "2019": {
-        "stemmeberettigede": 22652,
-        "stemmer": 14509,
-        "frammoteProsent": 64.1
-      }
-    },
-    {
-      "nr": "3407",
-      "navn": "Gjøvik",
-      "2023": {
-        "stemmeberettigede": 24654,
-        "stemmer": 13772,
-        "frammoteProsent": 55.9
-      },
-      "2019": {
-        "stemmeberettigede": 24504,
-        "stemmer": 14397,
-        "frammoteProsent": 58.8
-      }
-    },
-    {
-      "nr": "3411",
-      "navn": "Ringsaker",
-      "2023": {
-        "stemmeberettigede": 28426,
-        "stemmer": 15806,
-        "frammoteProsent": 55.6
-      },
-      "2019": {
-        "stemmeberettigede": 27660,
-        "stemmer": 16289,
-        "frammoteProsent": 58.9
-      }
-    },
-    {
-      "nr": "3412",
-      "navn": "Løten",
-      "2023": {
-        "stemmeberettigede": 6278,
-        "stemmer": 3736,
-        "frammoteProsent": 59.5
-      },
-      "2019": {
-        "stemmeberettigede": 6164,
-        "stemmer": 3927,
-        "frammoteProsent": 63.7
-      }
-    },
-    {
-      "nr": "3413",
-      "navn": "Stange",
-      "2023": {
-        "stemmeberettigede": 16943,
-        "stemmer": 10472,
-        "frammoteProsent": 61.8
-      },
-      "2019": {
-        "stemmeberettigede": 16710,
-        "stemmer": 11324,
-        "frammoteProsent": 67.8
-      }
-    },
-    {
-      "nr": "3414",
-      "navn": "Nord-Odal",
-      "2023": {
-        "stemmeberettigede": 4244,
-        "stemmer": 2502,
-        "frammoteProsent": 59.0
-      },
-      "2019": {
-        "stemmeberettigede": 4222,
-        "stemmer": 2629,
-        "frammoteProsent": 62.3
-      }
-    },
-    {
-      "nr": "3415",
-      "navn": "Sør-Odal",
-      "2023": {
-        "stemmeberettigede": 6641,
-        "stemmer": 3844,
-        "frammoteProsent": 57.9
-      },
-      "2019": {
-        "stemmeberettigede": 6496,
-        "stemmer": 3939,
-        "frammoteProsent": 60.6
-      }
-    },
-    {
-      "nr": "3416",
-      "navn": "Eidskog",
-      "2023": {
-        "stemmeberettigede": 5179,
-        "stemmer": 2854,
-        "frammoteProsent": 55.1
-      },
-      "2019": {
-        "stemmeberettigede": 5218,
-        "stemmer": 3224,
-        "frammoteProsent": 61.8
-      }
-    },
-    {
-      "nr": "3417",
-      "navn": "Grue",
-      "2023": {
-        "stemmeberettigede": 3934,
-        "stemmer": 2127,
-        "frammoteProsent": 54.1
-      },
-      "2019": {
-        "stemmeberettigede": 3996,
-        "stemmer": 2450,
-        "frammoteProsent": 61.3
-      }
-    },
-    {
-      "nr": "3418",
-      "navn": "Åsnes",
-      "2023": {
-        "stemmeberettigede": 6045,
-        "stemmer": 3542,
-        "frammoteProsent": 58.6
-      },
-      "2019": {
-        "stemmeberettigede": 6046,
-        "stemmer": 3689,
-        "frammoteProsent": 61.0
-      }
-    },
-    {
-      "nr": "3419",
-      "navn": "Våler",
-      "2023": {
-        "stemmeberettigede": 3029,
-        "stemmer": 1764,
-        "frammoteProsent": 58.2
-      },
-      "2019": {
-        "stemmeberettigede": 3075,
-        "stemmer": 2048,
-        "frammoteProsent": 66.6
-      }
-    },
-    {
-      "nr": "3420",
-      "navn": "Elverum",
-      "2023": {
-        "stemmeberettigede": 17372,
-        "stemmer": 9804,
-        "frammoteProsent": 56.4
-      },
-      "2019": {
-        "stemmeberettigede": 16890,
-        "stemmer": 10106,
-        "frammoteProsent": 59.8
-      }
-    },
-    {
-      "nr": "3421",
-      "navn": "Trysil",
-      "2023": {
-        "stemmeberettigede": 5399,
-        "stemmer": 3520,
-        "frammoteProsent": 65.2
-      },
-      "2019": {
-        "stemmeberettigede": 5449,
-        "stemmer": 3788,
-        "frammoteProsent": 69.5
-      }
-    },
-    {
-      "nr": "3422",
-      "navn": "Åmot",
-      "2023": {
-        "stemmeberettigede": 3462,
-        "stemmer": 1965,
-        "frammoteProsent": 56.8
-      },
-      "2019": {
-        "stemmeberettigede": 3551,
-        "stemmer": 2170,
-        "frammoteProsent": 61.1
-      }
-    },
-    {
-      "nr": "3423",
-      "navn": "Stor-Elvdal",
-      "2023": {
-        "stemmeberettigede": 1914,
-        "stemmer": 1244,
-        "frammoteProsent": 65.0
-      },
-      "2019": {
-        "stemmeberettigede": 2005,
-        "stemmer": 1350,
-        "frammoteProsent": 67.3
-      }
-    },
-    {
-      "nr": "3424",
-      "navn": "Rendalen",
-      "2023": {
-        "stemmeberettigede": 1489,
-        "stemmer": 1104,
-        "frammoteProsent": 74.1
-      },
-      "2019": {
-        "stemmeberettigede": 1503,
-        "stemmer": 1128,
-        "frammoteProsent": 75.0
-      }
-    },
-    {
-      "nr": "3425",
-      "navn": "Engerdal",
-      "2023": {
-        "stemmeberettigede": 1073,
-        "stemmer": 786,
-        "frammoteProsent": 73.3
-      },
-      "2019": {
-        "stemmeberettigede": 1066,
-        "stemmer": 823,
-        "frammoteProsent": 77.2
-      }
-    },
-    {
-      "nr": "3426",
-      "navn": "Tolga",
-      "2023": {
-        "stemmeberettigede": 1198,
-        "stemmer": 891,
-        "frammoteProsent": 74.4
-      },
-      "2019": {
-        "stemmeberettigede": 1228,
-        "stemmer": 921,
-        "frammoteProsent": 75.0
-      }
-    },
-    {
-      "nr": "3427",
-      "navn": "Tynset",
-      "2023": {
-        "stemmeberettigede": 4411,
-        "stemmer": 2949,
-        "frammoteProsent": 66.9
-      },
-      "2019": {
-        "stemmeberettigede": 4428,
-        "stemmer": 3031,
-        "frammoteProsent": 68.5
-      }
-    },
-    {
-      "nr": "3428",
-      "navn": "Alvdal",
-      "2023": {
-        "stemmeberettigede": 1914,
-        "stemmer": 1353,
-        "frammoteProsent": 70.7
-      },
-      "2019": {
-        "stemmeberettigede": 1888,
-        "stemmer": 1382,
-        "frammoteProsent": 73.2
-      }
-    },
-    {
-      "nr": "3429",
-      "navn": "Folldal",
-      "2023": {
-        "stemmeberettigede": 1254,
-        "stemmer": 928,
-        "frammoteProsent": 74.0
-      },
-      "2019": {
-        "stemmeberettigede": 1295,
-        "stemmer": 1000,
-        "frammoteProsent": 77.2
-      }
-    },
-    {
-      "nr": "3430",
-      "navn": "Os",
-      "2023": {
-        "stemmeberettigede": 1577,
-        "stemmer": 1101,
-        "frammoteProsent": 69.8
-      },
-      "2019": {
-        "stemmeberettigede": 1592,
-        "stemmer": 1143,
-        "frammoteProsent": 71.8
-      }
-    },
-    {
-      "nr": "3431",
-      "navn": "Dovre",
-      "2023": {
-        "stemmeberettigede": 2035,
-        "stemmer": 1231,
-        "frammoteProsent": 60.5
-      },
-      "2019": {
-        "stemmeberettigede": 2175,
-        "stemmer": 1430,
-        "frammoteProsent": 65.7
-      }
-    },
-    {
-      "nr": "3432",
-      "navn": "Lesja",
-      "2023": {
-        "stemmeberettigede": 1577,
-        "stemmer": 1032,
-        "frammoteProsent": 65.4
-      },
-      "2019": {
-        "stemmeberettigede": 1583,
-        "stemmer": 1116,
-        "frammoteProsent": 70.5
-      }
-    },
-    {
-      "nr": "3433",
-      "navn": "Skjåk",
-      "2023": {
-        "stemmeberettigede": 1793,
-        "stemmer": 1152,
-        "frammoteProsent": 64.2
-      },
-      "2019": {
-        "stemmeberettigede": 1819,
-        "stemmer": 1282,
-        "frammoteProsent": 70.5
-      }
-    },
-    {
-      "nr": "3434",
-      "navn": "Lom",
-      "2023": {
-        "stemmeberettigede": 1825,
-        "stemmer": 1251,
-        "frammoteProsent": 68.5
-      },
-      "2019": {
-        "stemmeberettigede": 1835,
-        "stemmer": 1167,
-        "frammoteProsent": 63.6
-      }
-    },
-    {
-      "nr": "3435",
-      "navn": "Vågå",
-      "2023": {
-        "stemmeberettigede": 2857,
-        "stemmer": 1904,
-        "frammoteProsent": 66.6
-      },
-      "2019": {
-        "stemmeberettigede": 2899,
-        "stemmer": 1998,
-        "frammoteProsent": 68.9
-      }
-    },
-    {
-      "nr": "3436",
-      "navn": "Nord-Fron",
-      "2023": {
-        "stemmeberettigede": 4547,
-        "stemmer": 2594,
-        "frammoteProsent": 57.0
-      },
-      "2019": {
-        "stemmeberettigede": 4667,
-        "stemmer": 2925,
-        "frammoteProsent": 62.7
-      }
-    },
-    {
-      "nr": "3437",
-      "navn": "Sel",
-      "2023": {
-        "stemmeberettigede": 4539,
-        "stemmer": 2689,
-        "frammoteProsent": 59.2
-      },
-      "2019": {
-        "stemmeberettigede": 4725,
-        "stemmer": 3311,
-        "frammoteProsent": 70.1
-      }
-    },
-    {
-      "nr": "3438",
-      "navn": "Sør-Fron",
-      "2023": {
-        "stemmeberettigede": 2479,
-        "stemmer": 1561,
-        "frammoteProsent": 63.0
-      },
-      "2019": {
-        "stemmeberettigede": 2487,
-        "stemmer": 1572,
-        "frammoteProsent": 63.2
-      }
-    },
-    {
-      "nr": "3439",
-      "navn": "Ringebu",
-      "2023": {
-        "stemmeberettigede": 3551,
-        "stemmer": 2217,
-        "frammoteProsent": 62.4
-      },
-      "2019": {
-        "stemmeberettigede": 3597,
-        "stemmer": 2244,
-        "frammoteProsent": 62.4
-      }
-    },
-    {
-      "nr": "3440",
-      "navn": "Øyer",
-      "2023": {
-        "stemmeberettigede": 4053,
-        "stemmer": 2436,
-        "frammoteProsent": 60.1
-      },
-      "2019": {
-        "stemmeberettigede": 4113,
-        "stemmer": 2646,
-        "frammoteProsent": 64.3
-      }
-    },
-    {
-      "nr": "3441",
-      "navn": "Gausdal",
-      "2023": {
-        "stemmeberettigede": 5080,
-        "stemmer": 2848,
-        "frammoteProsent": 56.1
-      },
-      "2019": {
-        "stemmeberettigede": 5027,
-        "stemmer": 3137,
-        "frammoteProsent": 62.4
-      }
-    },
-    {
-      "nr": "3442",
-      "navn": "Østre Toten",
-      "2023": {
-        "stemmeberettigede": 12059,
-        "stemmer": 6846,
-        "frammoteProsent": 56.8
-      },
-      "2019": {
-        "stemmeberettigede": 12079,
-        "stemmer": 7303,
-        "frammoteProsent": 60.5
-      }
-    },
-    {
-      "nr": "3443",
-      "navn": "Vestre Toten",
-      "2023": {
-        "stemmeberettigede": 11181,
-        "stemmer": 6299,
-        "frammoteProsent": 56.3
-      },
-      "2019": {
-        "stemmeberettigede": 10905,
-        "stemmer": 6618,
-        "frammoteProsent": 60.7
-      }
-    },
-    {
-      "nr": "3446",
-      "navn": "Gran",
-      "2023": {
-        "stemmeberettigede": 11106,
-        "stemmer": 6931,
-        "frammoteProsent": 62.4
-      },
-      "2019": {
-        "stemmeberettigede": 10964,
-        "stemmer": 6980,
-        "frammoteProsent": 63.7
-      }
-    },
-    {
-      "nr": "3447",
-      "navn": "Søndre Land",
-      "2023": {
-        "stemmeberettigede": 4553,
-        "stemmer": 2577,
-        "frammoteProsent": 56.6
-      },
-      "2019": {
-        "stemmeberettigede": 4597,
-        "stemmer": 2746,
-        "frammoteProsent": 59.7
-      }
-    },
-    {
-      "nr": "3448",
-      "navn": "Nordre Land",
-      "2023": {
-        "stemmeberettigede": 5298,
-        "stemmer": 3178,
-        "frammoteProsent": 60.0
-      },
-      "2019": {
-        "stemmeberettigede": 5404,
-        "stemmer": 3373,
-        "frammoteProsent": 62.4
-      }
-    },
-    {
-      "nr": "3449",
-      "navn": "Sør-Aurdal",
-      "2023": {
-        "stemmeberettigede": 2359,
-        "stemmer": 1404,
-        "frammoteProsent": 59.5
-      },
-      "2019": {
-        "stemmeberettigede": 2421,
-        "stemmer": 1575,
-        "frammoteProsent": 65.1
-      }
-    },
-    {
-      "nr": "3450",
-      "navn": "Etnedal",
-      "2023": {
-        "stemmeberettigede": 1023,
-        "stemmer": 647,
-        "frammoteProsent": 63.2
-      },
-      "2019": {
-        "stemmeberettigede": 1061,
-        "stemmer": 738,
-        "frammoteProsent": 69.6
-      }
-    },
-    {
-      "nr": "3451",
-      "navn": "Nord-Aurdal",
-      "2023": {
-        "stemmeberettigede": 5163,
-        "stemmer": 2909,
-        "frammoteProsent": 56.3
-      },
-      "2019": {
-        "stemmeberettigede": 5250,
-        "stemmer": 3188,
-        "frammoteProsent": 60.7
-      }
-    },
-    {
-      "nr": "3452",
-      "navn": "Vestre Slidre",
-      "2023": {
-        "stemmeberettigede": 1714,
-        "stemmer": 1042,
-        "frammoteProsent": 60.8
-      },
-      "2019": {
-        "stemmeberettigede": 1699,
-        "stemmer": 1101,
-        "frammoteProsent": 64.8
-      }
-    },
-    {
-      "nr": "3453",
-      "navn": "Øystre Slidre",
-      "2023": {
-        "stemmeberettigede": 2624,
-        "stemmer": 1504,
-        "frammoteProsent": 57.3
-      },
-      "2019": {
-        "stemmeberettigede": 2572,
-        "stemmer": 1596,
-        "frammoteProsent": 62.1
-      }
-    },
-    {
-      "nr": "3454",
-      "navn": "Vang",
-      "2023": {
-        "stemmeberettigede": 1249,
-        "stemmer": 868,
-        "frammoteProsent": 69.5
-      },
-      "2019": {
-        "stemmeberettigede": 1240,
-        "stemmer": 897,
-        "frammoteProsent": 72.3
-      }
-    }
-  ]
+  }
 }
