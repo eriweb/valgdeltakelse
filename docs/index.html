@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valgdeltakelse i Innlandet – kommunestyrevalget 2019 og 2023</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --border: rgba(11,11,11,0.10);
+    --s2023: #257de0;
+    --s2019: #f47230;
+    --down: #b42c2d;
+    --up: #006c10;
+    --hover: rgba(11,11,11,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface-1: #191919;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --grid: #303030;
+      --axis: #474747;
+      --border: rgba(255,255,255,0.10);
+      --s2023: #338ced;
+      --s2019: #e76624;
+      --down: #eb6263;
+      --up: #53c556;
+      --hover: rgba(255,255,255,0.05);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--text-primary);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.75rem; margin: 0 0 4px; line-height: 1.2; }
+  h2 { font-size: 1.15rem; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0 0 24px; }
+  .card {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 20px;
+  }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .tile .label { color: var(--text-secondary); font-size: 0.85rem; display: flex; align-items: center; gap: 6px; }
+  .tile .value { font-size: 2rem; font-weight: 650; line-height: 1.15; margin-top: 4px; }
+  .tile .note { color: var(--text-secondary); font-size: 0.85rem; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .neg { color: var(--down); }
+  .pos { color: var(--up); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 12px 0 8px; }
+  .legend { display: flex; gap: 16px; color: var(--text-secondary); font-size: 0.85rem; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button {
+    background: none; border: 0; color: var(--text-secondary); font: inherit; font-size: 0.85rem;
+    padding: 6px 12px; cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button[aria-pressed="true"] { background: var(--hover); color: var(--text-primary); font-weight: 600; }
+  svg text { font-family: inherit; }
+  #chart { width: 100%; position: relative; }
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    font-variant-numeric: tabular-nums;
+  }
+  .tooltip b { display: block; margin-bottom: 2px; }
+  .tooltip .row { display: flex; align-items: center; gap: 6px; }
+  input[type="search"] {
+    font: inherit; font-size: 0.9rem; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--page); color: var(--text-primary); min-width: 220px;
+  }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+  th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text-secondary); font-weight: 600; cursor: pointer; user-select: none; }
+  th[aria-sort="ascending"]::after { content: " ▲"; font-size: 0.7em; }
+  th[aria-sort="descending"]::after { content: " ▼"; font-size: 0.7em; }
+  tbody tr:hover { background: var(--hover); }
+  tfoot td { font-weight: 650; border-top: 2px solid var(--axis); border-bottom: 0; }
+  .table-wrap { overflow-x: auto; }
+  footer { color: var(--text-secondary); font-size: 0.85rem; }
+  a { color: var(--s2023); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Valgdeltakelse i Innlandet</h1>
+  <p class="sub">Kommunestyrevalget 2023 sammenlignet med 2019, for fylket samlet og for hver av de <span id="antall">46</span> kommunene.</p>
+
+  <section class="tiles" id="tiles" aria-label="Nøkkeltall"></section>
+
+  <section class="card">
+    <h2>Valgdeltakelse per kommune</h2>
+    <p class="sub" style="margin-bottom:0">Hver linje går fra deltakelsen i 2019 til deltakelsen i 2023. Hold musepekeren over en kommune for detaljer.</p>
+    <div class="toolbar">
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--s2019)"></i>2019</span>
+        <span><i class="swatch" style="background:var(--s2023)"></i>2023</span>
+      </div>
+      <div class="seg" role="group" aria-label="Sortering">
+        <button data-sort="d2023" aria-pressed="true">Deltakelse 2023</button>
+        <button data-sort="endring" aria-pressed="false">Endring</button>
+        <button data-sort="navn" aria-pressed="false">Alfabetisk</button>
+      </div>
+    </div>
+    <div id="chart"></div>
+  </section>
+
+  <section class="card">
+    <div class="toolbar" style="margin-top:0">
+      <h2>Tabell</h2>
+      <input type="search" id="sok" placeholder="Søk etter kommune" aria-label="Søk etter kommune">
+    </div>
+    <div class="table-wrap">
+      <table id="tabell">
+        <thead>
+          <tr>
+            <th data-key="navn">Kommune</th>
+            <th data-key="sb2019">Stemmeberettigede 2019</th>
+            <th data-key="d2019">Deltakelse 2019</th>
+            <th data-key="sb2023">Stemmeberettigede 2023</th>
+            <th data-key="d2023" aria-sort="descending">Deltakelse 2023</th>
+            <th data-key="endring">Endring (pp)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Kilde: <a href="https://valgresultat.no/valg/2023/ko/innlandet">valgresultat.no</a> (Valgdirektoratet).
+    Valgdeltakelse er oppgitt slik valgresultat.no viser den: opptalte stemmer i prosent av stemmeberettigede.
+  </footer>
+</main>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<script>
+const fmtPct = v => v.toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
+const fmtInt = v => v.toLocaleString("nb-NO");
+const fmtPp = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const cls = v => v < 0 ? "neg" : v > 0 ? "pos" : "";
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+
+fetch("data.json").then(r => r.json()).then(data => {
+  const rows = data.kommuner.map(k => ({
+    nr: k.nr, navn: k.navn,
+    sb2019: k["2019"].stemmeberettigede, sb2023: k["2023"].stemmeberettigede,
+    g2019: k["2019"].stemmer, g2023: k["2023"].stemmer,
+    d2019: k["2019"].frammoteProsent, d2023: k["2023"].frammoteProsent,
+  })).map(r => ({ ...r, endring: Math.round((r.d2023 - r.d2019) * 10) / 10 }));
+  const f = data.fylke;
+  const fEndring = Math.round((f["2023"].frammoteProsent - f["2019"].frammoteProsent) * 10) / 10;
+
+  document.getElementById("antall").textContent = rows.length;
+  renderTiles(f, fEndring, rows);
+  setupChart(rows, f);
+  setupTable(rows, f, fEndring);
+});
+
+function renderTiles(f, fEndring, rows) {
+  const ned = rows.filter(r => r.endring < 0).length;
+  const best = rows.reduce((a, b) => (b.d2023 > a.d2023 ? b : a));
+  const worst = rows.reduce((a, b) => (b.d2023 < a.d2023 ? b : a));
+  document.getElementById("tiles").innerHTML = `
+    <div class="tile"><div class="label"><i class="swatch" style="background:var(--s2023)"></i>Innlandet 2023</div>
+      <div class="value">${fmtPct(f["2023"].frammoteProsent)}</div>
+      <div class="note">${fmtInt(f["2023"].stemmer)} av ${fmtInt(f["2023"].stemmeberettigede)}</div></div>
+    <div class="tile"><div class="label"><i class="swatch" style="background:var(--s2019)"></i>Innlandet 2019</div>
+      <div class="value">${fmtPct(f["2019"].frammoteProsent)}</div>
+      <div class="note">${fmtInt(f["2019"].stemmer)} av ${fmtInt(f["2019"].stemmeberettigede)}</div></div>
+    <div class="tile"><div class="label">Endring</div>
+      <div class="value ${cls(fEndring)}">${fmtPp(fEndring)} pp</div>
+      <div class="note">${ned} av ${rows.length} kommuner fikk lavere deltakelse</div></div>
+    <div class="tile"><div class="label">Spredning 2023</div>
+      <div class="value" style="font-size:1.25rem;margin-top:8px">${best.navn} ${fmtPct(best.d2023)}</div>
+      <div class="note">høyest · lavest: ${worst.navn} ${fmtPct(worst.d2023)}</div></div>`;
+}
+
+function setupChart(rows, f) {
+  let sortKey = "d2023";
+  const buttons = document.querySelectorAll(".seg button");
+  buttons.forEach(b => b.addEventListener("click", () => {
+    sortKey = b.dataset.sort;
+    buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+    draw();
+  }));
+  const container = document.getElementById("chart");
+  new ResizeObserver(() => draw()).observe(container);
+
+  function draw() {
+    const sorted = [...rows].sort((a, b) =>
+      sortKey === "navn" ? a.navn.localeCompare(b.navn, "nb") :
+      sortKey === "endring" ? a.endring - b.endring : b.d2023 - a.d2023);
+    const W = container.clientWidth || 800;
+    const labelW = Math.min(150, W * 0.32), valueW = 64, rowH = 24, top = 28, bottom = 8;
+    const H = top + rows.length * rowH + bottom;
+    const all = rows.flatMap(r => [r.d2019, r.d2023]);
+    const lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
+    const x0 = labelW, x1 = W - valueW;
+    const x = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+
+    container.innerHTML = "";
+    const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img",
+      "aria-label": "Valgdeltakelse per kommune i 2019 og 2023" }, container);
+
+    for (let t = lo; t <= hi; t += 5) {
+      el("line", { x1: x(t), x2: x(t), y1: top - 6, y2: H - bottom, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+      const tx = el("text", { x: x(t), y: 14, "text-anchor": "middle", "font-size": 12, fill: "var(--text-secondary)" }, svg);
+      tx.textContent = t + " %";
+    }
+    // Fylkesnivå 2023 som referanselinje
+    const fx = x(f["2023"].frammoteProsent);
+    el("line", { x1: fx, x2: fx, y1: top - 6, y2: H - bottom, stroke: "var(--s2023)", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0.7 }, svg);
+
+    const tip = document.getElementById("tooltip");
+    sorted.forEach((r, i) => {
+      const cy = top + i * rowH + rowH / 2;
+      const g = el("g", { tabindex: 0, "aria-label": `${r.navn}: ${fmtPct(r.d2019)} i 2019, ${fmtPct(r.d2023)} i 2023` }, svg);
+      const bg = el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent", rx: 4 }, g);
+      const lab = el("text", { x: labelW - 12, y: cy + 4, "text-anchor": "end", "font-size": 13, fill: "var(--text-primary)" }, g);
+      lab.textContent = r.navn;
+      el("line", { x1: x(r.d2019), x2: x(r.d2023), y1: cy, y2: cy, stroke: "var(--axis)", "stroke-width": 2 }, g);
+      el("circle", { cx: x(r.d2019), cy, r: 5, fill: "var(--s2019)", stroke: "var(--surface-1)", "stroke-width": 2 }, g);
+      el("circle", { cx: x(r.d2023), cy, r: 5, fill: "var(--s2023)", stroke: "var(--surface-1)", "stroke-width": 2 }, g);
+      const vt = el("text", { x: W - 4, y: cy + 4, "text-anchor": "end", "font-size": 12,
+        fill: r.endring < 0 ? "var(--down)" : r.endring > 0 ? "var(--up)" : "var(--text-secondary)",
+        style: "font-variant-numeric: tabular-nums" }, g);
+      vt.textContent = fmtPp(r.endring);
+
+      const show = (cx, cyp) => {
+        bg.setAttribute("fill", "var(--hover)");
+        tip.innerHTML = `<b>${r.navn}</b>
+          <div class="row"><i class="swatch" style="background:var(--s2019)"></i>2019: ${fmtPct(r.d2019)} (${fmtInt(r.g2019)} av ${fmtInt(r.sb2019)})</div>
+          <div class="row"><i class="swatch" style="background:var(--s2023)"></i>2023: ${fmtPct(r.d2023)} (${fmtInt(r.g2023)} av ${fmtInt(r.sb2023)})</div>
+          <div>Endring: <span class="${cls(r.endring)}">${fmtPp(r.endring)} prosentpoeng</span></div>`;
+        tip.style.display = "block";
+        const tw = tip.offsetWidth, th = tip.offsetHeight;
+        tip.style.left = Math.min(cx + 14, window.innerWidth - tw - 8) + "px";
+        tip.style.top = Math.min(cyp + 14, window.innerHeight - th - 8) + "px";
+      };
+      const hide = () => { bg.setAttribute("fill", "transparent"); tip.style.display = "none"; };
+      g.addEventListener("mousemove", e => show(e.clientX, e.clientY));
+      g.addEventListener("mouseleave", hide);
+      g.addEventListener("focus", () => { const b = g.getBoundingClientRect(); show(b.left + x(r.d2023), b.top); });
+      g.addEventListener("blur", hide);
+    });
+
+    const note = document.getElementById("refnote") || Object.assign(document.createElement("p"), { id: "refnote", className: "sub" });
+    note.style.margin = "8px 0 0";
+    note.style.fontSize = "0.85rem";
+    note.textContent = `Stiplet linje: Innlandet samlet i 2023 (${fmtPct(f["2023"].frammoteProsent)}). Tallet til høyre er endring i prosentpoeng.`;
+    container.appendChild(note);
+  }
+}
+
+function setupTable(rows, f, fEndring) {
+  const tbody = document.querySelector("#tabell tbody");
+  const ths = document.querySelectorAll("#tabell th");
+  let key = "d2023", dir = -1, q = "";
+  document.querySelector("#tabell tfoot").innerHTML = `<tr><td>Innlandet</td>
+    <td>${fmtInt(f["2019"].stemmeberettigede)}</td><td>${fmtPct(f["2019"].frammoteProsent)}</td>
+    <td>${fmtInt(f["2023"].stemmeberettigede)}</td><td>${fmtPct(f["2023"].frammoteProsent)}</td>
+    <td class="${cls(fEndring)}">${fmtPp(fEndring)}</td></tr>`;
+  ths.forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.key;
+    dir = k === key ? -dir : (k === "navn" ? 1 : -1);
+    key = k;
+    ths.forEach(t => t.removeAttribute("aria-sort"));
+    th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+    render();
+  }));
+  document.getElementById("sok").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+  function render() {
+    const list = rows.filter(r => r.navn.toLowerCase().includes(q))
+      .sort((a, b) => dir * (key === "navn" ? a.navn.localeCompare(b.navn, "nb") : a[key] - b[key]));
+    tbody.innerHTML = list.map(r => `<tr><td>${r.navn}</td>
+      <td>${fmtInt(r.sb2019)}</td><td>${fmtPct(r.d2019)}</td>
+      <td>${fmtInt(r.sb2023)}</td><td>${fmtPct(r.d2023)}</td>
+      <td class="${cls(r.endring)}">${fmtPp(r.endring)}</td></tr>`).join("");
+  }
+  render();
+}
+</script>
+</body>
+</html>
